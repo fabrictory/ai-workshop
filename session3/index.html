@@ -1,0 +1,220 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>3교시 실습 — 클래스 기획과 발문, AI와 함께 깊어지기</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --paper:#F7F5F0; --deep:#3F5748; --ink:#3A342E; --taupe:#8C8177;
+    --sage:#4E6E58; --midsage:#7C9A82; --light:#E4EAE3; --line:#E2DDD4;
+    --darkmute:#C3D0C6; --amber-bg:#FBF7EE; --amber-line:#E8DFC9; --amber-ink:#7A6A45;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Pretendard",-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px}
+  .wrap{max-width:820px;margin:0 auto;padding:0 24px}
+
+  header{background:var(--deep);color:var(--paper);padding:56px 0 48px}
+  .crumb{font-size:13px;margin-bottom:22px}
+  .crumb a{color:var(--darkmute);text-decoration:none}
+  .crumb a:hover{color:#fff}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--darkmute);text-transform:uppercase;margin-bottom:12px}
+  header h1{font-size:clamp(24px,4.5vw,36px);font-weight:700;letter-spacing:-.01em;line-height:1.35}
+  header .meta{margin-top:14px;color:var(--darkmute);font-size:14px}
+
+  main{padding:64px 0 40px}
+  section{margin-bottom:64px}
+  h2{font-size:21px;font-weight:700;margin-bottom:18px;letter-spacing:-.01em;display:flex;align-items:center;gap:12px}
+  h2::before{content:"";width:22px;height:1.5px;background:var(--sage);flex:none}
+  .lead{color:var(--taupe);margin-bottom:24px;font-size:15px}
+
+  .cards3{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:14px}
+  .card{background:#fff;border:1px solid var(--line);border-radius:14px;padding:22px 24px}
+  .card h3{font-size:15px;font-weight:700;margin-bottom:10px;color:var(--sage)}
+  .card.warn{background:var(--amber-bg);border-color:var(--amber-line)}
+  .card.warn h3{color:var(--amber-ink)}
+  .card ul{list-style:none}
+  .card li{font-size:13.5px;color:#6B645C;padding:3px 0;display:flex;gap:9px;align-items:flex-start}
+  .card li::before{content:"";width:5px;height:5px;border-radius:50%;background:var(--midsage);flex:none;margin-top:9px}
+  .card.warn li::before{background:#C4A96A}
+
+  .keyline{background:#fff;border:1px solid var(--line);border-left:3px solid var(--sage);border-radius:14px;padding:28px 32px;text-align:center}
+  .keyline p.big{font-size:clamp(18px,3.2vw,24px);font-weight:700;line-height:1.5}
+  .keyline p.big strong{color:var(--sage)}
+  .keyline p.small{font-size:14px;color:var(--taupe);margin-top:8px}
+
+  /* steps */
+  .step{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px;margin-bottom:16px}
+  .step .step-head{display:flex;gap:16px;align-items:center;margin-bottom:14px}
+  .step .n{width:40px;height:40px;border-radius:50%;background:var(--light);color:var(--sage);font-weight:700;font-size:16px;display:flex;align-items:center;justify-content:center;flex:none}
+  .step h3{font-size:17px;font-weight:700}
+  .step .desc{font-size:14.5px;color:#6B645C;margin-bottom:14px}
+  .step .desc strong{color:var(--ink)}
+
+  .prompt{position:relative;background:var(--light);border-radius:12px;padding:18px 110px 18px 20px;font-size:15px;line-height:1.65}
+  .prompt + .prompt{margin-top:10px}
+  .prompt .copy{position:absolute;right:12px;top:50%;transform:translateY(-50%);border:none;background:var(--sage);color:#fff;font-family:inherit;font-size:12.5px;font-weight:700;padding:8px 16px;border-radius:999px;cursor:pointer;transition:background .2s}
+  .prompt .copy:hover{background:var(--deep)}
+  .prompt .copy.ok{background:var(--deep)}
+  @media(max-width:520px){.prompt{padding:16px 18px 54px}.prompt .copy{top:auto;bottom:12px;transform:none}}
+
+  .tip{margin-top:12px;font-size:13.5px;color:var(--taupe)}
+  .tip strong{color:var(--sage)}
+
+  .missions{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:600px){.missions{grid-template-columns:1fr}}
+  .mission{border-radius:14px;padding:24px}
+  .mission.basic{background:#fff;border:1px solid var(--line)}
+  .mission.adv{background:var(--light)}
+  .mission .tag{display:inline-block;font-size:11.5px;font-weight:700;letter-spacing:.08em;padding:4px 12px;border-radius:999px;margin-bottom:12px}
+  .mission.basic .tag{background:var(--light);color:var(--sage)}
+  .mission.adv .tag{background:var(--sage);color:#fff}
+  .mission p{font-size:14px;color:#5A544C}
+
+  .sample{background:#fff;border:1px solid var(--line);border-radius:14px;padding:24px 28px}
+  .sample p{font-size:14.5px;color:#6B645C;margin-bottom:14px}
+  .sample a{display:inline-block;color:var(--sage);font-weight:700;font-size:14.5px;text-decoration:none;border-bottom:1.5px solid var(--sage);padding-bottom:1px}
+
+  .checklist{background:#fff;border:1px solid var(--line);border-radius:16px;padding:26px 28px}
+  .checklist label{display:flex;gap:14px;align-items:flex-start;padding:10px 0;font-size:15px;cursor:pointer;border-bottom:1px solid #F0EDE6}
+  .checklist label:last-child{border-bottom:none}
+  .checklist input{width:19px;height:19px;accent-color:var(--sage);margin-top:5px;flex:none}
+  .checklist input:checked + span{color:var(--taupe);text-decoration:line-through}
+
+  .nav-bottom{display:flex;justify-content:space-between;gap:12px;margin-top:48px}
+  .nav-bottom a{font-size:14.5px;font-weight:700;color:var(--sage);text-decoration:none;padding:13px 24px;border:1.5px solid var(--sage);border-radius:999px;transition:all .2s}
+  .nav-bottom a:hover{background:var(--sage);color:#fff}
+  .nav-bottom .disabled{color:var(--taupe);border-color:var(--line);pointer-events:none}
+
+  footer{margin-top:72px;background:var(--deep);color:#8fa18e;text-align:center;padding:24px 0;font-size:11px;letter-spacing:.3em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <p class="crumb"><a href="../">← 실습 허브로</a></p>
+    <p class="eyebrow">Session 3 · 13:00 – 14:00</p>
+    <h1>클래스 기획과 발문, AI와 함께 깊어지기</h1>
+    <p class="meta">오늘의 목표 — 다음 달에 실제로 할 클래스 하나를 기획하기.</p>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+
+    <section>
+      <h2>발문 3단계 — 우리의 방법론</h2>
+      <p class="lead">사실에서 시작해, 마음을 지나, 아이 자신에게 닿는 순서입니다. 오늘은 이걸 AI에게 가르칩니다.</p>
+      <div class="cards3">
+        <div class="card">
+          <h3>① 사실 질문</h3>
+          <ul><li>보이는 것 그대로</li><li>"그림 속 아이는 무엇을 들고 있지?"</li></ul>
+        </div>
+        <div class="card">
+          <h3>② 해석 질문</h3>
+          <ul><li>왜 그럴까, 어떤 마음일까</li><li>"이 아이는 지금 어떤 기분일까?"</li></ul>
+        </div>
+        <div class="card">
+          <h3>③ 나 연결 질문</h3>
+          <ul><li>내 이야기로 가져오기</li><li>"너라면 어떻게 했을 것 같아?"</li></ul>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>오늘 기억할 한 가지</h2>
+      <div class="keyline">
+        <p class="big">우리 방법론을 가르치면, <strong>AI가 우리 방식대로</strong> 일합니다.</p>
+        <p class="small">그리고 — AI의 초안은 재료, 교육적 판단은 선생님의 것입니다.</p>
+      </div>
+    </section>
+
+    <section>
+      <h2>실습 4 — 다음 달 클래스 기획 (35분)</h2>
+
+      <div class="step">
+        <div class="step-head"><span class="n">1</span><h3>주제 정하기</h3></div>
+        <p class="desc">셋 중 하나에서 고르면 빠릅니다 — <strong>지금 계절</strong> · <strong>최근에 읽은 그림책</strong> · <strong>우리 반에 자주 보이는 감정</strong>. 다음 달 실제로 할 주제로 정하세요.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="n">2</span><h3>60분 활동 흐름 잡기</h3></div>
+        <p class="desc">밑줄 부분을 내 주제와 우리 지점 상황으로 바꿔 보내세요.</p>
+        <div class="prompt" id="p1">나는 유아 감성 클래스를 운영하는 선생님이야. [주제]를 주제로 [연령] 아이들과 하는 60분 클래스를 기획하려고 해. 도입–전개–마무리로 활동 흐름을 짜주고, 각 단계의 소요 시간과 준비물도 알려줘. 우리 클래스는 [인원]명 소규모이고, 아이들이 손으로 만지고 느끼는 활동을 중요하게 생각해.<button class="copy" data-target="p1">복사하기</button></div>
+        <p class="tip"><strong>팁</strong> — 흐름이 마음에 안 들면 "도입을 몸을 움직이는 활동으로 바꿔줘"처럼 부분만 고치세요.</p>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="n">3</span><h3>발문 3단계를 가르치고, 발문 뽑기</h3></div>
+        <p class="desc">이 프롬프트가 오늘의 핵심입니다. 우리 방법론을 알려주면, 결과의 결이 달라집니다.</p>
+        <div class="prompt" id="p2">우리 클래스는 발문을 3단계로 해. ① 사실 질문 — 보이는 것 그대로 묻기 ② 해석 질문 — 왜 그럴까, 어떤 마음일까 묻기 ③ 나 연결 질문 — 아이 자신의 이야기로 가져오기. 이 방식으로, 위에서 기획한 클래스에 맞춰 5세용·7세용·초등용 발문을 단계별로 3개씩 만들어줘. 아이들이 실제로 쓰는 말로.<button class="copy" data-target="p2">복사하기</button></div>
+      </div>
+
+      <div class="step">
+        <div class="step-head"><span class="n">4</span><h3>옆 선생님과 교환 검증</h3></div>
+        <p class="desc">완성한 발문을 옆 선생님과 바꿔 읽으며, 교육자의 눈으로 확인합니다. 이 세 가지는 AI가 답할 수 없는 질문입니다.</p>
+        <div class="checklist" style="margin-top:4px">
+          <label><input type="checkbox"><span>이 발문, 우리 반 아이들의 말로 되어 있나?</span></label>
+          <label><input type="checkbox"><span>아이가 정답을 말하게 하는 질문은 아닌가?</span></label>
+          <label><input type="checkbox"><span>우리 반의 어제와 이어지는 이야기인가?</span></label>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>미션</h2>
+      <div class="missions">
+        <div class="mission basic">
+          <span class="tag">기본 미션</span>
+          <p>다음 달 클래스 1개 기획 완성 — 60분 활동 흐름 + 연령별 발문 세트, 그리고 교환 검증까지.</p>
+        </div>
+        <div class="mission adv">
+          <span class="tag">심화 미션</span>
+          <p>"이 발문들을 아이들끼리 짝지어 묻고 답하는 하브루타 형식으로 바꿔줘"라고 요청해 보세요.</p>
+        </div>
+      </div>
+    </section>
+
+    <section>
+      <h2>샘플 파일</h2>
+      <div class="sample">
+        <p>발문 3단계 설명과 예시, 그리고 기획 프롬프트 카드 2종입니다. 다음 달에도 꺼내 쓰세요.</p>
+        <p style="margin-bottom:8px"><a href="samples/발문_3단계_가이드.txt" download>발문 3단계 가이드 내려받기 (.txt)</a></p>
+        <a href="samples/프롬프트_카드_클래스기획_2종.txt" download>클래스 기획 프롬프트 카드 2종 내려받기 (.txt)</a>
+      </div>
+    </section>
+
+    <section>
+      <h2>3교시 완료 체크</h2>
+      <div class="checklist">
+        <label><input type="checkbox"><span>다음 달 클래스 주제를 정했다</span></label>
+        <label><input type="checkbox"><span>60분 활동 흐름을 완성했다</span></label>
+        <label><input type="checkbox"><span>발문 3단계를 AI에게 가르치고 연령별 발문을 받았다</span></label>
+        <label><input type="checkbox"><span>옆 선생님과 교환 검증을 했다</span></label>
+      </div>
+      <div class="nav-bottom">
+        <a href="../session2/">← 2교시 실습</a>
+        <a href="../session4/">4교시 실습 →</a>
+      </div>
+    </section>
+
+  </div>
+</main>
+
+<footer>FABRICTORY · WEAVING THE STORY</footer>
+<script>
+  document.querySelectorAll('.copy').forEach(btn => {
+    btn.addEventListener('click', () => {
+      const el = document.getElementById(btn.dataset.target).cloneNode(true);
+      el.querySelector('.copy').remove();
+      navigator.clipboard.writeText(el.textContent.trim()).then(() => {
+        btn.textContent = '복사됨 ✓'; btn.classList.add('ok');
+        setTimeout(() => { btn.textContent = '복사하기'; btn.classList.remove('ok'); }, 1600);
+      });
+    });
+  });
+</script>
+</body>
+</html>
