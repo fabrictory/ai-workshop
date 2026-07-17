@@ -1,0 +1,141 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>패브릭토리 AI 활용 워크숍 — 실습 허브</title>
+<link rel="stylesheet" href="https://cdn.jsdelivr.net/gh/orioncactus/pretendard@v1.3.9/dist/web/static/pretendard.min.css">
+<style>
+  :root{
+    --paper:#F7F5F0; --deep:#3F5748; --ink:#3A342E; --taupe:#8C8177;
+    --sage:#4E6E58; --midsage:#7C9A82; --light:#E4EAE3; --line:#E2DDD4;
+    --darkmute:#C3D0C6;
+  }
+  *{margin:0;padding:0;box-sizing:border-box}
+  body{font-family:"Pretendard",-apple-system,sans-serif;background:var(--paper);color:var(--ink);line-height:1.75;font-size:16px}
+  .wrap{max-width:880px;margin:0 auto;padding:0 24px}
+
+  .weave{position:relative;width:64px;height:64px;margin-bottom:28px}
+  .weave::before,.weave::after{content:"";position:absolute;background:#5F7566}
+  .weave::before{left:0;top:31px;width:64px;height:1.5px}
+  .weave::after{left:31px;top:0;width:1.5px;height:64px}
+  .weave i{position:absolute;left:27px;top:27px;width:10px;height:10px;border-radius:50%;background:var(--darkmute)}
+
+  header{background:var(--deep);color:var(--paper);padding:90px 0 76px}
+  .eyebrow{font-size:12px;letter-spacing:.28em;color:var(--darkmute);text-transform:uppercase;margin-bottom:16px}
+  header h1{font-size:clamp(30px,5.5vw,46px);font-weight:700;letter-spacing:-.02em;line-height:1.3;margin-bottom:18px}
+  header p{color:var(--darkmute);max-width:560px}
+  .badge-row{margin-top:28px;display:flex;gap:10px;flex-wrap:wrap}
+  .badge{font-size:13px;padding:7px 16px;border:1px solid rgba(255,255,255,.25);border-radius:999px;color:var(--darkmute)}
+
+  main{padding:80px 0 40px}
+  h2{font-size:24px;font-weight:700;margin-bottom:10px;letter-spacing:-.01em}
+  .lead{color:var(--taupe);margin-bottom:40px}
+
+  .sessions{display:flex;flex-direction:column;gap:16px}
+  .session{background:#fff;border:1px solid var(--line);border-radius:16px;padding:28px 30px;display:grid;grid-template-columns:64px 1fr auto;gap:22px;align-items:center;text-decoration:none;color:var(--ink);transition:border-color .2s,transform .2s}
+  a.session:hover{border-color:var(--sage);transform:translateY(-2px)}
+  .session .num{width:64px;height:64px;border-radius:50%;background:var(--light);color:var(--sage);font-size:22px;font-weight:700;display:flex;align-items:center;justify-content:center}
+  .session.done-soon .num{background:#EFEBE2;color:var(--taupe)}
+  .session .time{font-size:12.5px;color:var(--sage);font-weight:700;letter-spacing:.06em;margin-bottom:2px}
+  .session.done-soon .time{color:var(--taupe)}
+  .session h3{font-size:18.5px;font-weight:700;margin-bottom:4px}
+  .session p{font-size:13.5px;color:var(--taupe)}
+  .session .go{font-size:13.5px;font-weight:700;color:var(--sage);white-space:nowrap}
+  .session .soon{font-size:12.5px;color:var(--taupe);background:#EFEBE2;padding:6px 14px;border-radius:999px;white-space:nowrap}
+  @media(max-width:600px){.session{grid-template-columns:48px 1fr}.session .num{width:48px;height:48px;font-size:18px}.session .go,.session .soon{display:none}}
+
+  .prep{margin-top:64px;background:#fff;border:1px solid var(--line);border-radius:16px;padding:30px 32px}
+  .prep h2{font-size:19px;margin-bottom:18px}
+  .prep ul{list-style:none;display:flex;flex-direction:column;gap:12px}
+  .prep li{display:flex;gap:12px;align-items:flex-start;font-size:14.5px}
+  .prep li::before{content:"";width:7px;height:7px;border-radius:50%;background:var(--sage);flex:none;margin-top:9px}
+  .prep a{color:var(--sage);font-weight:600}
+
+  .promise{margin-top:24px;background:var(--light);border-radius:16px;padding:24px 32px;font-size:15px;text-align:center}
+  .promise strong{color:var(--sage)}
+
+  footer{margin-top:80px;background:var(--deep);color:#8fa18e;text-align:center;padding:26px 0;font-size:11px;letter-spacing:.3em}
+</style>
+</head>
+<body>
+
+<header>
+  <div class="wrap">
+    <div class="weave"><i></i></div>
+    <p class="eyebrow">Fabrictory AI Workshop</p>
+    <h1>선생님의 하루를 바꾸는 AI<br>실습 허브</h1>
+    <p>감성을 지키며, AI와 함께 일하는 법.<br>워크숍 당일, 이 페이지를 열어두고 교시별 실습을 따라오세요.</p>
+    <div class="badge-row">
+      <span class="badge">오프라인 실습형</span>
+      <span class="badge">10:00 – 15:00</span>
+      <span class="badge">노트북 또는 스마트폰</span>
+    </div>
+  </div>
+</header>
+
+<main>
+  <div class="wrap">
+    <h2>교시별 실습 페이지</h2>
+    <p class="lead">각 교시가 시작되면 해당 페이지로 들어와 함께 실습합니다.</p>
+
+    <div class="sessions">
+      <a class="session" href="session1/">
+        <div class="num">1</div>
+        <div>
+          <p class="time">10:00 – 10:50</p>
+          <h3>AI, 무서워할 것도 대단할 것도 없다</h3>
+          <p>첫 대화 실습 — 계정 확인부터 "우리 지점 소개 3문장"까지</p>
+        </div>
+        <span class="go">실습 시작 →</span>
+      </a>
+
+      <div class="session done-soon">
+        <div class="num">2</div>
+        <div>
+          <p class="time">11:00 – 12:00</p>
+          <h3>학부모 안내문, 10분 만에 끝내기</h3>
+          <p>프롬프트 공식 · 내 안내문 다시 쓰기 · 톤 3버전 비교</p>
+        </div>
+        <span class="soon">준비 중</span>
+      </div>
+
+      <div class="session done-soon">
+        <div class="num">3</div>
+        <div>
+          <p class="time">13:00 – 14:00</p>
+          <h3>클래스 기획과 발문, AI와 함께 깊어지기</h3>
+          <p>발문 3단계를 AI에게 가르치는 패브릭토리식 활용</p>
+        </div>
+        <span class="soon">준비 중</span>
+      </div>
+
+      <div class="session done-soon">
+        <div class="num">4</div>
+        <div>
+          <p class="time">14:10 – 14:50</p>
+          <h3>콘텐츠와 홍보, 그리고 'AI 티' 지우기</h3>
+          <p>우리 지점 인스타 글 완성 · 브랜드 결 지키기</p>
+        </div>
+        <span class="soon">준비 중</span>
+      </div>
+    </div>
+
+    <div class="prep">
+      <h2>워크숍 전에 준비해 주세요</h2>
+      <ul>
+        <li>노트북을 권장합니다. 없으면 스마트폰으로도 가능해요.</li>
+        <li><span>Claude(<a href="https://claude.ai" target="_blank" rel="noopener">claude.ai</a>) 또는 ChatGPT(<a href="https://chatgpt.com" target="_blank" rel="noopener">chatgpt.com</a>) 계정에 미리 가입해 주세요. 가입 가이드는 단톡방에서 배포합니다.</span></li>
+        <li>"요즘 가장 시간이 오래 걸리는 업무 1가지"를 적어 오세요.</li>
+        <li>우리 지점에서 실제 보냈던 학부모 안내문 1개를 가져오세요. (2교시에 사용합니다)</li>
+      </ul>
+    </div>
+
+    <p class="promise">이 워크숍의 약속 — <strong>AI에게 맡기는 법이 아니라, 내 목소리를 지키며 함께 일하는 법.</strong></p>
+  </div>
+</main>
+
+<footer>FABRICTORY · WEAVING THE STORY</footer>
+
+</body>
+</html>
